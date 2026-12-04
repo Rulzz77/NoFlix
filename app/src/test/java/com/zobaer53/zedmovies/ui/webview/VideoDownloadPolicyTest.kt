@@ -72,4 +72,15 @@ class VideoDownloadPolicyTest {
             )
         )
     }
+    @Test
+    fun rejectsNonVideoMimeEvenWhenFileNameLooksLikeMp4() {
+        assertFalse(
+            isSupportedDirectVideoDownload(
+                "https://cdn.example.test/title.mp4",
+                "title.mp4",
+                "application/zip"
+            )
+        )
+    }
+
 }
