@@ -1,0 +1,47 @@
+name: Android CI
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [feature/direct-video-downloads]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Install Android SDK, NDK and CMake
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install \
+            "platforms;android-37.0" "build-tools;36.0.0" \
+            "ndk;28.2.13676358" "cmake;3.22.1" > /dev/null
+
+      # These placeholders are only for compiling and running local unit tests in CI.
+      # Real app builds must use the developer's own TMDB key and authorized stream origin.
+      - name: Create local build configuration
+        run: |
+          {
+            echo "sdk.dir=$ANDROID_HOME"
+            echo "API_KEY=ci-build-placeholder"
+            echo "STREAM_BASE_URL=https://example.invalid"
+          } > local.properties
+
+      - name: Run unit tests and assemble debug APK
+        run: ./gradlew :app:testDebugUnitTest :app:assembleDebug
