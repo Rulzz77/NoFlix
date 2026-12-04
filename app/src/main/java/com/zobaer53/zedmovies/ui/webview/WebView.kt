@@ -192,6 +192,39 @@ fun VideoWebView(
                     // Setup AdblockAndroid for this WebView.
                     filter.setupWebView(this)
 
+                    // The stream page must expose a direct-download link. We never extract
+                    // the currently playing media URL or attempt to download protected streams.
+                    setDownloadListener { downloadUrl, userAgent, contentDisposition, mimeType, _ ->
+                        when (
+                            startDirectVideoDownload(
+                                context = context,
+                                url = downloadUrl,
+                                userAgent = userAgent,
+                                contentDisposition = contentDisposition,
+                                mimeType = mimeType
+                            )
+                        ) {
+                            VideoDownloadResult.STARTED ->
+                                Toast.makeText(
+                                    context,
+                                    R.string.video_download_started,
+                                    Toast.LENGTH_LONG
+                                ).show()
+                            VideoDownloadResult.UNSUPPORTED ->
+                                Toast.makeText(
+                                    context,
+                                    R.string.video_download_unsupported,
+                                    Toast.LENGTH_LONG
+                                ).show()
+                            VideoDownloadResult.FAILED ->
+                                Toast.makeText(
+                                    context,
+                                    R.string.video_download_failed,
+                                    Toast.LENGTH_LONG
+                                ).show()
+                        }
+                    }
+
                     // Enable JavaScript and other settings
                     settings.apply {
                         javaScriptEnabled = true

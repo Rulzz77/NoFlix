@@ -8,6 +8,6 @@ import retrofit2.http.GET
  * failures arrive as [retrofit2.HttpException] or [java.io.IOException] like any other call.
  */
 internal interface GitHubReleaseService {
-    @GET("repos/zobaer53/NoFlix/releases/latest")
+    @GET("repos/Rulzz77/NoFlix/releases/latest")
     suspend fun getLatestRelease(): NetworkGitHubRelease
 }
