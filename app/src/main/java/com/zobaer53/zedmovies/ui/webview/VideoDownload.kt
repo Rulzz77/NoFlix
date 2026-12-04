@@ -49,7 +49,7 @@ internal fun startDirectVideoDownload(
         if (!normalizedMime.isNullOrBlank() && '/' in normalizedMime) {
             request.setMimeType(normalizedMime)
         }
-        if (!userAgent.isNullOrBlank() && userAgent.none { it != '\r' && it != '\n' }) {
+        if (!userAgent.isNullOrBlank() && userAgent.none { it == '\r' || it == '\n' }) {
             request.addRequestHeader("User-Agent", userAgent)
         }
 
