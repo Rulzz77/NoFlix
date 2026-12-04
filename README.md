@@ -10,26 +10,26 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/zobaer53/NoFlix/releases/latest/download/NoFlix.apk"><img alt="Download NoFlix APK" src="https://img.shields.io/badge/Download-APK-12CDD9?style=for-the-badge&logo=android&logoColor=white"/></a>
+  <a href="https://github.com/Rulzz77/NoFlix/releases/latest/download/NoFlix.apk"><img alt="Download NoFlix APK" src="https://img.shields.io/badge/Download-APK-12CDD9?style=for-the-badge&logo=android&logoColor=white"/></a>
   <a href="https://zobaer53.github.io/NoFlix/"><img alt="NoFlix website" src="https://img.shields.io/badge/Website-NoFlix-6647F0?style=for-the-badge&logo=googlechrome&logoColor=white"/></a>
   <a href="https://buymeacoffee.com/zobaer53"><img alt="Buy me a coffee" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-Support-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black"/></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/zobaer53/NoFlix/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/zobaer53/NoFlix"/></a>
-  <a href="https://github.com/zobaer53/NoFlix/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/zobaer53/NoFlix/total"/></a>
+  <a href="https://github.com/Rulzz77/NoFlix/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/zobaer53/NoFlix"/></a>
+  <a href="https://github.com/Rulzz77/NoFlix/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/zobaer53/NoFlix/total"/></a>
   <a href="https://android-arsenal.com/api?level=26"><img alt="API 26+" src="https://img.shields.io/badge/API-26%2B-brightgreen.svg"/></a>
   <a href="LICENSE.txt"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/License-Apache%202.0-blue.svg"/></a>
-  <a href="https://github.com/zobaer53/NoFlix/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/zobaer53/NoFlix?style=social"/></a>
+  <a href="https://github.com/Rulzz77/NoFlix/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/zobaer53/NoFlix?style=social"/></a>
 </p>
 
 ![NoFlix ad-free movie streaming app for Android](showcase/banner.png)
 
 ## What's new: should I update?
 
-> **Latest: [v3.1.0](https://github.com/zobaer53/NoFlix/releases/latest) (2 Dec 2026). Recommended for everyone.**
+> **Latest: [v3.1.0](https://github.com/Rulzz77/NoFlix/releases/latest) (2 Dec 2026). Recommended for everyone.**
 > New Settings tab with light/dark themes, 6 app-wide backgrounds, 5 app languages (English, Simplified Chinese, Hindi, Spanish, French), folder backup/import with auto-export, and in-app GitHub release updates.
-> [Download the APK](https://github.com/zobaer53/NoFlix/releases/latest/download/NoFlix.apk) and install it over your current version. Your watchlist and history are kept.
+> [Download the APK](https://github.com/Rulzz77/NoFlix/releases/latest/download/NoFlix.apk) and install it over your current version. Your watchlist and history are kept.
 
 | Version | Released | What changed | Should you update? |
 | --- | --- | --- | --- |
@@ -41,7 +41,7 @@
 | 3.0.3 | 22 Oct 2026 | Smoother playback: the video fills the screen, and the watch position is saved more reliably | Update to 3.1.0 |
 | 2.0.2 or older | 2023 | Signed with an old key | ⚠️ **Uninstall it first**, then install 3.1.0 (Android can't update across keys) |
 
-Proof of the subtitle fix, recorded on a Pixel 6a: [video](showcase/fixes/subtitle-upload-fix.mp4). Every release is listed on the [Releases page](https://github.com/zobaer53/NoFlix/releases).
+Proof of the subtitle fix, recorded on a Pixel 6a: [video](showcase/fixes/subtitle-upload-fix.mp4). Every release is listed on the [Releases page](https://github.com/Rulzz77/NoFlix/releases).
 
 ## What is NoFlix?
 
@@ -66,7 +66,7 @@ If you've been looking for a way to **watch free movies without ads**, **stream 
 
 ## Download
 
-Get the latest signed APK from **[GitHub Releases](https://github.com/zobaer53/NoFlix/releases/latest)**. Every update on `master` is published there automatically.
+Get the latest signed APK from **[GitHub Releases](https://github.com/Rulzz77/NoFlix/releases/latest)**. Every update on `master` is published there automatically.
 
 1. Download `NoFlix.apk` on your Android phone (Android 8.0 or newer).
 2. Open it and allow *Install unknown apps* if prompted.
@@ -107,7 +107,7 @@ Install NoFlix, search for a movie or TV show and tap Play. The built-in ad bloc
 No. NoFlix works without sign-up or login.
 
 **Is NoFlix on the Google Play Store?**
-No. Download the APK from [GitHub Releases](https://github.com/zobaer53/NoFlix/releases/latest).
+No. Download the APK from [GitHub Releases](https://github.com/Rulzz77/NoFlix/releases/latest).
 
 **Can I download a video to watch offline?**
 Only when the selected stream page explicitly exposes a direct downloadable HTTPS video file, such as MP4 or WebM. NoFlix does not extract hidden playback URLs, download HLS/DASH segments, or bypass DRM. The source page must permit the download.
