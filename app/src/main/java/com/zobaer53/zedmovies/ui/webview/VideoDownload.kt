@@ -42,6 +42,7 @@ internal fun startDirectVideoDownload(
             .setDescription(context.getString(R.string.video_download_notification))
             .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
             .setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, destinationName)
+            .allowScanningByMediaScanner()
             .setAllowedOverMetered(true)
             .setAllowedOverRoaming(false)
 
@@ -91,6 +92,16 @@ internal fun isSupportedDirectVideoDownload(
         ?.trim()
         ?.lowercase(Locale.ROOT)
 
+    // Don't trust an MP4-looking filename when the server declares a different file type.
+    if (pathExtension.isNotEmpty() && pathExtension !in SUPPORTED_VIDEO_EXTENSIONS) return false
+    if (nameExtension.isNotEmpty() && nameExtension !in SUPPORTED_VIDEO_EXTENSIONS) return false
+    if (normalizedMime != null &&
+        normalizedMime !in SUPPORTED_VIDEO_MIME_TYPES &&
+        normalizedMime !in GENERIC_DOWNLOAD_MIME_TYPES
+    ) {
+        return false
+    }
+
     return pathExtension in SUPPORTED_VIDEO_EXTENSIONS ||
         nameExtension in SUPPORTED_VIDEO_EXTENSIONS ||
         normalizedMime in SUPPORTED_VIDEO_MIME_TYPES
@@ -121,6 +132,13 @@ private fun safeVideoFileName(suggestedName: String, mimeType: String?): String 
 private val SUPPORTED_VIDEO_EXTENSIONS = setOf("mp4", "m4v", "webm", "mov", "mkv", "avi")
 
 private val BLOCKED_STREAM_EXTENSIONS = setOf("m3u8", "m3u", "mpd", "m4s", "ts")
+
+private val GENERIC_DOWNLOAD_MIME_TYPES = setOf(
+    "application/octet-stream",
+    "binary/octet-stream",
+    "application/force-download",
+    "application/download"
+)
 
 private val SUPPORTED_VIDEO_MIME_TYPES = mapOf(
     "video/mp4" to "mp4",
