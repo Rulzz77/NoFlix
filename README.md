@@ -59,6 +59,7 @@ If you've been looking for a way to **watch free movies without ads**, **stream 
 - 🎞️ **Trailers.** Watch the YouTube trailer from the details screen.
 - 🔍 **Search and filters.** Find any movie or TV show by title, or browse by genre, year and rating.
 - ❤️ **Watchlist.** Save movies and series to watch later.
+- ⬇️ **Direct video downloads.** When the stream page explicitly offers a direct HTTPS video-file link (such as MP4 or WebM), Android's Download Manager saves it to Downloads and shows progress notifications. HLS/DASH playlists, protected streams and hidden player URLs are not extracted.
 - 📶 **Offline browsing.** Lists and details are cached, so you can browse without a connection.
 - 🔒 **Private.** No account, no sign-up, no analytics.
 - 🎨 **Modern design.** Material 3, dark theme and smooth Jetpack Compose UI.
@@ -108,6 +109,9 @@ No. NoFlix works without sign-up or login.
 **Is NoFlix on the Google Play Store?**
 No. Download the APK from [GitHub Releases](https://github.com/zobaer53/NoFlix/releases/latest).
 
+**Can I download a video to watch offline?**
+Only when the selected stream page explicitly exposes a direct downloadable HTTPS video file, such as MP4 or WebM. NoFlix does not extract hidden playback URLs, download HLS/DASH segments, or bypass DRM. The source page must permit the download.
+
 **Can I use my own subtitles?**
 Yes. In the player, open the subtitles menu, tap **Upload .srt / .vtt** and pick the file from your phone. Built-in subtitle tracks are listed in the same menu.
 
@@ -134,7 +138,9 @@ NoFlix follows the [official Android architecture guidance](https://developer.an
 2. Get a free API key from [The Movie DB](https://www.themoviedb.org/settings/api) and add it to `local.properties`:
    ```properties
    API_KEY="yourApiKey"
+   STREAM_BASE_URL="https://your-authorized-streaming-site.example"
    ```
+   The streaming origin must expose pages that are compatible with NoFlix's TMDB-ID-based player routes. Do not use a source unless you have permission to access and download its video files.
 3. Install **CMake 3.22.1** and **NDK r28c** (`28.2.13676358`) from *SDK Manager → SDK Tools*. The native ad-block library needs them.
 4. Run `./gradlew :app:installDebug` or press Run in Android Studio.
 
