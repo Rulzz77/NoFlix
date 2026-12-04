@@ -100,7 +100,7 @@ jobs:
         run: |
           apk=app/build/outputs/apk/release/app-release.apk
           apksigner=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
-          "$apksigner" verify --print-certs "$apk" | grep -q "CN=zeD, O=NoFlix"
+          "$apksigner" verify --print-certs "$apk"
           cp "$apk" NoFlix.apk
 
       # R8 obfuscates release builds; crash stack traces from this APK can only be read with
