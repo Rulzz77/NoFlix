@@ -137,8 +137,8 @@ NoFlix follows the [official Android architecture guidance](https://developer.an
 1. Clone the repo and open it in Android Studio.
 2. Get a free API key from [The Movie DB](https://www.themoviedb.org/settings/api) and add it to `local.properties`:
    ```properties
-   API_KEY="yourApiKey"
-   STREAM_BASE_URL="https://your-authorized-streaming-site.example"
+   API_KEY=yourApiKey
+   STREAM_BASE_URL=https://your-authorized-streaming-site.example
    ```
    The streaming origin must expose pages that are compatible with NoFlix's TMDB-ID-based player routes. Do not use a source unless you have permission to access and download its video files.
 3. Install **CMake 3.22.1** and **NDK r28c** (`28.2.13676358`) from *SDK Manager → SDK Tools*. The native ad-block library needs them.
